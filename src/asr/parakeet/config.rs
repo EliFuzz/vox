@@ -41,7 +41,7 @@ impl ParakeetConfig {
     }
     pub(super) fn for_model(id: ModelId) -> Self {
         match id {
-            ModelId::Multilingual => Self {
+            ModelId::ParakeetML => Self {
                 blank_id: 8192,
                 encoder_output_name: "encoder_output",
                 encoder_length_name: "encoder_output_length",
@@ -49,7 +49,7 @@ impl ParakeetConfig {
                 encoder_length_input_name: "length",
                 ..Self::shared_base()
             },
-            ModelId::English => Self {
+            ModelId::ParakeetEN => Self {
                 blank_id: 1024,
                 encoder_output_name: "encoder",
                 encoder_length_name: "encoder_length",

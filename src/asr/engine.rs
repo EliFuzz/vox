@@ -3,10 +3,10 @@ use std::path::Path;
 
 pub fn ready_check_files(id: ModelId) -> &'static [&'static str] {
     match id {
-        ModelId::Multilingual => &["encoder.mlmodelc"],
-        ModelId::English => &["Encoder.mlmodelc"],
-        ModelId::MultilingualTiny => &["whistle.cact"],
-        ModelId::EnglishSmall => &[
+        ModelId::ParakeetML => &["encoder.mlmodelc"],
+        ModelId::ParakeetEN => &["encoder.mlmodelc"],
+        ModelId::Whistle => &["whistle.cact"],
+        ModelId::Moonshine => &[
             "frontend.ort",
             "encoder.ort",
             "adapter.ort",
@@ -39,11 +39,11 @@ pub struct Asr {
 impl Asr {
     pub fn new(model_id: ModelId, model_dir: &Path) -> Self {
         let engine: Box<dyn AsrEngine> = match model_id {
-            ModelId::Multilingual | ModelId::English => {
+            ModelId::ParakeetML | ModelId::ParakeetEN => {
                 Box::new(super::parakeet::ParakeetAsr::new(model_id, model_dir))
             }
-            ModelId::EnglishSmall => Box::new(super::moonshine::MoonshineAsr::new(model_dir)),
-            ModelId::MultilingualTiny => Box::new(super::whistle::WhistleAsr::new(model_dir)),
+            ModelId::Moonshine => Box::new(super::moonshine::MoonshineAsr::new(model_dir)),
+            ModelId::Whistle => Box::new(super::whistle::WhistleAsr::new(model_dir)),
             ModelId::Phonon => Box::new(super::phonon::PhononAsr::new(model_dir)),
         };
         Self { engine }

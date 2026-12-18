@@ -28,7 +28,7 @@ fn run_e2e(model_id: ModelId, audio_file: &str, expected: &str, label: &str) {
 #[cfg(target_os = "macos")]
 fn parakeet_date_pipeline_runs_end_to_end() {
     run_e2e(
-        ModelId::Multilingual,
+        ModelId::ParakeetML,
         "asr/audio/date.wav",
         "January 5, 2025.",
         "parakeet",
@@ -38,19 +38,14 @@ fn parakeet_date_pipeline_runs_end_to_end() {
 #[test]
 #[cfg(target_os = "macos")]
 fn parakeet_yep_pipeline_runs_end_to_end() {
-    run_e2e(
-        ModelId::Multilingual,
-        "asr/audio/yep.wav",
-        "Yep.",
-        "parakeet",
-    );
+    run_e2e(ModelId::ParakeetML, "asr/audio/yep.wav", "Yep.", "parakeet");
 }
 
 #[test]
 #[cfg(target_os = "macos")]
 fn moonshine_date_pipeline_runs_end_to_end() {
     run_e2e(
-        ModelId::EnglishSmall,
+        ModelId::Moonshine,
         "asr/audio/date.wav",
         "January 5, 2025.",
         "moonshine",
@@ -61,7 +56,7 @@ fn moonshine_date_pipeline_runs_end_to_end() {
 #[cfg(target_os = "macos")]
 fn moonshine_yep_pipeline_runs_end_to_end() {
     run_e2e(
-        ModelId::EnglishSmall,
+        ModelId::Moonshine,
         "asr/audio/yep.wav",
         "Yeah.",
         "moonshine",
@@ -72,7 +67,7 @@ fn moonshine_yep_pipeline_runs_end_to_end() {
 #[cfg(target_os = "macos")]
 fn english_date_pipeline_runs_end_to_end() {
     run_e2e(
-        ModelId::English,
+        ModelId::ParakeetEN,
         "asr/audio/date.wav",
         "January 5th, 2025.",
         "english",
@@ -82,14 +77,14 @@ fn english_date_pipeline_runs_end_to_end() {
 #[test]
 #[cfg(target_os = "macos")]
 fn english_yep_pipeline_runs_end_to_end() {
-    run_e2e(ModelId::English, "asr/audio/yep.wav", "Yep.", "english");
+    run_e2e(ModelId::ParakeetEN, "asr/audio/yep.wav", "Yep.", "english");
 }
 
 #[test]
 #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
 fn whistle_date_pipeline_runs_end_to_end() {
     run_e2e(
-        ModelId::MultilingualTiny,
+        ModelId::Whistle,
         "asr/audio/date.wav",
         "January 5th, 2025.",
         "whistle",
@@ -99,12 +94,7 @@ fn whistle_date_pipeline_runs_end_to_end() {
 #[test]
 #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
 fn whistle_yep_pipeline_runs_end_to_end() {
-    run_e2e(
-        ModelId::MultilingualTiny,
-        "asr/audio/yep.wav",
-        "yeah",
-        "whistle",
-    );
+    run_e2e(ModelId::Whistle, "asr/audio/yep.wav", "yeah", "whistle");
 }
 
 #[test]

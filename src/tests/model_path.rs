@@ -9,14 +9,14 @@ fn vad_model_path_resolves_to_mlmodelc() {
 
 #[test]
 fn asr_model_path_resolves_to_named_dir() {
-    let path = crate::settings::model_path(ModelId::Multilingual);
-    assert!(path.ends_with(Path::new("models/multilingual")));
+    let path = crate::settings::model_path(ModelId::ParakeetML);
+    assert!(path.ends_with(Path::new("models/parakeet_ml")));
 }
 
 #[test]
 fn english_model_path_resolves_to_named_dir() {
-    let path = crate::settings::model_path(ModelId::English);
-    assert!(path.ends_with(Path::new("models/english")));
+    let path = crate::settings::model_path(ModelId::ParakeetEN);
+    assert!(path.ends_with(Path::new("models/parakeet_en")));
 }
 
 #[test]

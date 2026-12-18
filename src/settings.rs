@@ -4,35 +4,35 @@ use std::path::PathBuf;
 #[serde(rename_all = "snake_case")]
 pub enum ModelId {
     #[default]
-    Multilingual,
-    English,
-    EnglishSmall,
-    MultilingualTiny,
+    Whistle,
+    ParakeetML,
+    ParakeetEN,
+    Moonshine,
     Phonon,
 }
 impl ModelId {
     pub const ALL: &[ModelId] = &[
-        ModelId::Multilingual,
-        ModelId::English,
-        ModelId::EnglishSmall,
-        ModelId::MultilingualTiny,
+        ModelId::ParakeetML,
+        ModelId::ParakeetEN,
+        ModelId::Moonshine,
+        ModelId::Whistle,
         ModelId::Phonon,
     ];
     pub fn as_str(self) -> &'static str {
         match self {
-            Self::Multilingual => "multilingual",
-            Self::English => "english",
-            Self::EnglishSmall => "english_small",
-            Self::MultilingualTiny => "multilingual_tiny",
+            Self::ParakeetML => "parakeet_ml",
+            Self::ParakeetEN => "parakeet_en",
+            Self::Moonshine => "moonshine",
+            Self::Whistle => "whistle",
             Self::Phonon => "phonon",
         }
     }
     pub fn display_name(self) -> &'static str {
         match self {
-            Self::Multilingual => "Multilingual",
-            Self::English => "English",
-            Self::EnglishSmall => "English Small",
-            Self::MultilingualTiny => "Multilingual Tiny",
+            Self::ParakeetML => "Parakeet (ML)",
+            Self::ParakeetEN => "Parakeet (EN)",
+            Self::Moonshine => "moonshine (EN)",
+            Self::Whistle => "whistle (EN)",
             Self::Phonon => "Phonon (EN)",
         }
     }

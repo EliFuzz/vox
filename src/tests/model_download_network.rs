@@ -100,12 +100,12 @@ fn io_failure_propagated_as_io_error() {
 fn full_model_download_and_extraction_succeeds() {
     let models_dir = PathBuf::from("test_artifacts/full_download");
     fs::create_dir_all(&models_dir).unwrap();
-    let ml_dest = models_dir.join("multilingual");
+    let ml_dest = models_dir.join("parakeet_ml");
     let vad_dest = models_dir.join("vad");
     std::thread::scope(|s| {
         s.spawn(|| {
-            crate::model_download::ensure_model(crate::settings::ModelId::Multilingual)
-                .expect("multilingual download failed")
+            crate::model_download::ensure_model(crate::settings::ModelId::ParakeetML)
+                .expect("Parakeet ML download failed")
         });
         s.spawn(|| crate::model_download::ensure_vad().expect("vad download failed"));
     });

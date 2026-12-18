@@ -27,16 +27,25 @@ No giant window. No extra editor. No copy/paste dance.
 
 ## Under the hood
 
-| area             | details                                                                                          |
-| ---------------- | ------------------------------------------------------------------------------------------------ |
-| input            | selectable microphone device                                                                     |
-| speech detection | VAD-gated recording                                                                              |
-| transcription    | local ASR pipeline                                                                               |
-| models           | Multilingual, Multilingual Tiny, English, English Small                                          |
-| engines          | Parakeet, Moonshine, Cactus (Whistle)                                                            |
-| post-processing  | sentence normalization + punctuation cleanup                                                     |
-| output           | paste at cursor + restore previous clipboard                                                     |
-| settings         | `~/.vox/settings.json`                                                                           |
-| language         | optional 2-letter (e.g. `en`, `de`) for multilingual models that support it; empty = auto-detect |
-| model cache      | `~/.vox/models/`                                                                                 |
-| model delivery   | downloads models when needed                                                                     |
+| area             | details                                                                  |
+| ---------------- | ------------------------------------------------------------------------ |
+| input            | selectable microphone device                                             |
+| speech detection | VAD-gated recording                                                      |
+| transcription    | local ASR pipeline                                                       |
+| models           | Parakeet (ML/EN), moonshine, whistle, phonon                             |
+| post-processing  | sentence normalization + punctuation cleanup                             |
+| output           | paste at cursor + restore previous clipboard                             |
+| settings         | `~/.vox/settings.json`                                                   |
+| language         | optional 2-letter (e.g. `en`, `de`) for Parakeet ML; empty = auto-detect |
+| model cache      | `~/.vox/models/`                                                         |
+| model delivery   | downloads models when needed                                             |
+
+## Models
+
+| Model Name                           | Params | Precision                    | Size      | VRAM     |
+| ------------------------------------ | ------ | ---------------------------- | --------- | -------- |
+| `nvidia/parakeet-tdt-0.6b-v3` (ML)   | `0.6B` | `F16/BF16`                   | `1.4 GB`  | `1.4 GB` |
+| `nvidia/parakeet-tdt-0.6b-v2` (EN)   | `0.6B` | `F16/BF16`                   | `1.4 GB`  | `1.4 GB` |
+| `fermionresearch/phonon-2.5-english` | `0.6B` | `mixed low-bit quantization` | `158 MB`  | `1.3 GB` |
+| `moonshine-ai/moonshine`             | `61M`  | `FP32`                       | `250 MB`  | `350 MB` |
+| `cactus-compute/whistle`             | `-`    | `2-to-4-bit`                 | `16.9 MB` | `50 MB`  |
