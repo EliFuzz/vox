@@ -8,6 +8,7 @@ pub enum ModelId {
     English,
     EnglishSmall,
     MultilingualTiny,
+    Phonon,
 }
 impl ModelId {
     pub const ALL: &[ModelId] = &[
@@ -15,6 +16,7 @@ impl ModelId {
         ModelId::English,
         ModelId::EnglishSmall,
         ModelId::MultilingualTiny,
+        ModelId::Phonon,
     ];
     pub fn as_str(self) -> &'static str {
         match self {
@@ -22,6 +24,7 @@ impl ModelId {
             Self::English => "english",
             Self::EnglishSmall => "english_small",
             Self::MultilingualTiny => "multilingual_tiny",
+            Self::Phonon => "phonon",
         }
     }
     pub fn display_name(self) -> &'static str {
@@ -30,6 +33,7 @@ impl ModelId {
             Self::English => "English",
             Self::EnglishSmall => "English Small",
             Self::MultilingualTiny => "Multilingual Tiny",
+            Self::Phonon => "Phonon (EN)",
         }
     }
 }

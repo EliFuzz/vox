@@ -108,6 +108,17 @@ fn whistle_yep_pipeline_runs_end_to_end() {
 }
 
 #[test]
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+fn phonon_date_pipeline_runs_end_to_end() {
+    run_e2e(
+        ModelId::Phonon,
+        "asr/audio/date.wav",
+        "January 5, 2025.",
+        "phonon",
+    );
+}
+
+#[test]
 fn debug_normalization_outputs() {
     let inputs = HashMap::from([
         ("January fifth, twenty twenty five.", "January 5, 2025."),

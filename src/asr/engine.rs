@@ -15,6 +15,12 @@ pub fn ready_check_files(id: ModelId) -> &'static [&'static str] {
             "tokenizer.bin",
             "streaming_config.json",
         ],
+        ModelId::Phonon => &[
+            "libphonon_coreml.dylib",
+            "manifest.json",
+            "decoder.bin",
+            "Phonon-2.5-English.mlmodelc",
+        ],
     }
 }
 
@@ -38,6 +44,7 @@ impl Asr {
             }
             ModelId::EnglishSmall => Box::new(super::moonshine::MoonshineAsr::new(model_dir)),
             ModelId::MultilingualTiny => Box::new(super::whistle::WhistleAsr::new(model_dir)),
+            ModelId::Phonon => Box::new(super::phonon::PhononAsr::new(model_dir)),
         };
         Self { engine }
     }
