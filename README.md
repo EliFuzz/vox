@@ -42,10 +42,10 @@ No giant window. No extra editor. No copy/paste dance.
 
 ## Models
 
-| Model Name                           | Params | Precision                    | Size      | VRAM     |
-| ------------------------------------ | ------ | ---------------------------- | --------- | -------- |
-| `nvidia/parakeet-tdt-0.6b-v3` (ML)   | `0.6B` | `F16/BF16`                   | `1.4 GB`  | `1.4 GB` |
-| `nvidia/parakeet-tdt-0.6b-v2` (EN)   | `0.6B` | `F16/BF16`                   | `1.4 GB`  | `1.4 GB` |
-| `fermionresearch/phonon-2.5-english` | `0.6B` | `mixed low-bit quantization` | `158 MB`  | `1.3 GB` |
-| `moonshine-ai/moonshine`             | `61M`  | `FP32`                       | `250 MB`  | `350 MB` |
-| `cactus-compute/whistle`             | `-`    | `2-to-4-bit`                 | `16.9 MB` | `50 MB`  |
+| Model Name                           | Params   | Precision                    | Size      | VRAM     |
+| ------------------------------------ | -------- | ---------------------------- | --------- | -------- |
+| `nvidia/parakeet-tdt-0.6b-v3` (ML)   | `0.6B`   | `F16/BF16`                   | `1.4 GB`  | `1.4 GB` |
+| `nvidia/parakeet-tdt-0.6b-v2` (EN)   | `0.6B`   | `F16/BF16`                   | `1.4 GB`  | `1.4 GB` |
+| `fermionresearch/phonon-2.5-english` | `0.6B`   | `mixed low-bit quantization` | `158 MB`  | `1.3 GB` |
+| `moonshine-ai/moonshine`             | `61M`    | `FP32`                       | `250 MB`  | `350 MB` |
+| `cactus-compute/whistle`             | `55.15M` | `2-to-4-bit`                 | `16.9 MB` | `50 MB`  |
