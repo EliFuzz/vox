@@ -21,6 +21,16 @@ pub fn ready_check_files(id: ModelId) -> &'static [&'static str] {
             "decoder.bin",
             "Phonon-2.5-English.mlmodelc",
         ],
+        ModelId::PhononNano => &[
+            #[cfg(target_os = "macos")]
+            "libphonon_nano-macos-arm64.dylib",
+            #[cfg(not(target_os = "macos"))]
+            "pn.wasm",
+            "phonon_nano.fmn",
+            "tokenizer.model",
+            #[cfg(target_os = "macos")]
+            "phonon_nano-macos-arm64.metallib",
+        ],
     }
 }
 
@@ -45,6 +55,7 @@ impl Asr {
             ModelId::Moonshine => Box::new(super::moonshine::MoonshineAsr::new(model_dir)),
             ModelId::Whistle => Box::new(super::whistle::WhistleAsr::new(model_dir)),
             ModelId::Phonon => Box::new(super::phonon::PhononAsr::new(model_dir)),
+            ModelId::PhononNano => Box::new(crate::asr::phononn::transcriber::load(model_dir)),
         };
         Self { engine }
     }

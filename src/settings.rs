@@ -9,6 +9,7 @@ pub enum ModelId {
     ParakeetEN,
     Moonshine,
     Phonon,
+    PhononNano,
 }
 impl ModelId {
     pub const ALL: &[ModelId] = &[
@@ -17,6 +18,7 @@ impl ModelId {
         ModelId::Moonshine,
         ModelId::Whistle,
         ModelId::Phonon,
+        ModelId::PhononNano,
     ];
     pub fn as_str(self) -> &'static str {
         match self {
@@ -25,6 +27,7 @@ impl ModelId {
             Self::Moonshine => "moonshine",
             Self::Whistle => "whistle",
             Self::Phonon => "phonon",
+            Self::PhononNano => "phonon_nano",
         }
     }
     pub fn display_name(self) -> &'static str {
@@ -34,6 +37,7 @@ impl ModelId {
             Self::Moonshine => "moonshine (EN)",
             Self::Whistle => "whistle (EN)",
             Self::Phonon => "Phonon (EN)",
+            Self::PhononNano => "Phonon Nano (EN)",
         }
     }
 }
@@ -98,6 +102,9 @@ pub fn update(apply_change: impl FnOnce(&mut Settings)) {
     save(&settings);
 }
 pub fn model_ready(id: ModelId) -> bool {
+    if !ModelId::ALL.contains(&id) {
+        return false;
+    }
     let dir = model_path(id);
     crate::asr::ready_check_files(id)
         .iter()

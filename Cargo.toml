@@ -39,8 +39,11 @@ objc2-foundation = { version = "0.3.2", features = [
 ] }
 objc2-core-ml = { version = "0.3.2" }
 
-[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+[target.'cfg(all(target_os = "macos"))'.dependencies]
 libloading = "0.9.1"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+wasmtime = { version = "36.0.7", default-features = false, features = ["cranelift", "runtime"] }
 
 [profile.dev]
 debug = "line-tables-only"
